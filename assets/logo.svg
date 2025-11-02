@@ -1,0 +1,16 @@
+<svg width="32" height="32" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="logoGradient" x1="0" y1="0" x2="100" y2="100">
+      <stop offset="0%" stop-color="#8e2de2" />
+      <stop offset="100%" stop-color="#4a00e0" />
+    </linearGradient>
+  </defs>
+  <path 
+    d="M50 0 L95 25 V60 C95 85 65 100 50 100 C35 100 5 85 5 60 V25 L50 0 Z" 
+    fill="url(#logoGradient)" 
+  />
+  <path 
+    d="M20 60 C25 80 40 90 50 90 C60 90 75 80 80 60 L50 75 L20 60 Z"
+    fill="rgba(255, 255, 255, 0.3)"
+  />
+</svg>
