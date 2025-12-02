@@ -16,10 +16,30 @@ class VaultLoading extends VaultState {}
 // Éxito, tenemos la lista de ítems
 class VaultSuccess extends VaultState {
   final List<PasswordItem> items;
-  const VaultSuccess({required this.items});
+  
+  final Set<String> pendingItems;
+  final bool isAdding;
+
+  const VaultSuccess({
+    required this.items,
+    this.pendingItems = const {},
+    this.isAdding = false,
+  });
+
+  VaultSuccess copyWith({
+    List<PasswordItem>? items,
+    Set<String>? pendingItems,
+    bool? isAdding,
+  }) {
+    return VaultSuccess(
+      items: items ?? this.items,
+      pendingItems: pendingItems ?? this.pendingItems,
+      isAdding: isAdding ?? this.isAdding,
+    );
+  }
 
   @override
-  List<Object> get props => [items];
+  List<Object> get props => [items, pendingItems, isAdding];
 }
 
 // Error al cargar o guardar

@@ -14,7 +14,9 @@ import 'package:boveda_app/features/passwords/data/repositories/passwords_reposi
 import 'package:boveda_app/features/passwords/domain/repositories/passwords_repository.dart';
 import 'package:boveda_app/features/passwords/domain/usecases/add_password_item.dart';
 import 'package:boveda_app/features/passwords/domain/usecases/decrypt_password.dart';
+import 'package:boveda_app/features/passwords/domain/usecases/delete_password_item.dart';
 import 'package:boveda_app/features/passwords/domain/usecases/get_vault_items.dart';
+import 'package:boveda_app/features/passwords/domain/usecases/update_password_item.dart';
 import 'package:boveda_app/features/passwords/presentation/cubit/vault_cubit.dart';
 import 'package:boveda_app/features/tools/presentation/cubit/generator_cubit.dart';
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
@@ -27,7 +29,7 @@ import 'package:flutter/foundation.dart';
 final locator = GetIt.instance;
 
 void setupLocator() {
-  const String prodUrl = "https://api-en-produccion.com";
+  const String prodUrl = "https://jpb6h1v2-3000.brs.devtunnels.ms/";
   const String devUrl = "https://jpb6h1v2-3000.brs.devtunnels.ms/";
 
   final String baseUrl = kReleaseMode ? prodUrl : devUrl;
@@ -79,12 +81,16 @@ void setupLocator() {
   locator.registerFactory(() => VaultCubit(
         getVaultItemsUseCase: locator(),
         addPasswordItemUseCase: locator(),
+        updatePasswordItemUseCase: locator(),
+        deletePasswordItemUseCase: locator(),
       ));
 
   // Use Cases
   locator.registerFactory(() => GetVaultItems(repository: locator()));
   locator.registerFactory(() => AddPasswordItem(repository: locator()));
   locator.registerFactory(() => DecryptPassword(repository: locator()));
+  locator.registerFactory(() => UpdatePasswordItem(repository: locator())); // <-- ¡Añade!
+  locator.registerFactory(() => DeletePasswordItem(repository: locator()));
   // Data Sources
   locator.registerLazySingleton<PasswordsRemoteDataSource>(
     () => PasswordsRemoteDataSourceImpl(apiClient: locator()),

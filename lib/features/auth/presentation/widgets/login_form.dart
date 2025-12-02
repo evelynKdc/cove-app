@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_svg/flutter_svg.dart';
+import 'package:go_router/go_router.dart';
 import '../../../../core/widgets/cove_button.dart';
 import '../../../../core/widgets/cove_text_field.dart';
 import '../cubit/auth_cubit.dart';
@@ -98,9 +99,7 @@ class _LoginFormState extends State<LoginForm> {
                   const Text('¿No tienes una cuenta?'),
                   TextButton(
                     onPressed: () {
-                      Navigator.of(context).push(MaterialPageRoute(
-                        builder: (_) => const RegisterPage(),
-                      ));
+                       context.push('/register');
                     },
                     child: const Text('Crea una'),
                   ),

@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_svg/flutter_svg.dart';
+import 'package:go_router/go_router.dart';
 import '../../../../core/widgets/cove_button.dart';
 import '../../../../core/widgets/cove_text_field.dart';
 import '../cubit/auth_cubit.dart';
@@ -106,7 +107,7 @@ class _RegisterFormState extends State<RegisterForm> {
                   const Text('¿Ya tienes una cuenta?'),
                   TextButton(
                     onPressed: () {
-                      Navigator.of(context).pop();
+                       context.push('/login');
                     },
                     child: const Text('Inicia Sesión'),
                   ),

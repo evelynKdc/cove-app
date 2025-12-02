@@ -21,8 +21,8 @@ class AppRouter {
   static final GoRouter router = GoRouter(
     navigatorKey: _rootNavigatorKey,
     refreshListenable: GoRouterRefreshStream(_authCubit.authStateStream),
-    
-    initialLocation: '/vault', 
+
+    initialLocation: '/vault',
 
     routes: [
       GoRoute(
@@ -35,12 +35,12 @@ class AppRouter {
         name: 'register',
         builder: (context, state) => const RegisterPage(),
       ),
-      
+
       // --- Rutas Protegidas ---
       ShellRoute(
         navigatorKey: _shellNavigatorKey,
         builder: (context, state, child) {
-          return MainShellPage(child: child); 
+          return MainShellPage(child: child);
         },
         routes: [
           GoRoute(
@@ -61,32 +61,31 @@ class AppRouter {
         ],
       ),
     ],
-    
+
     redirect: (BuildContext context, GoRouterState state) {
       final authState = _authCubit.state;
-      
-      // Rutas públicas 
+
+      // Rutas públicas
       final isLoggingIn = state.matchedLocation == '/login';
       final isRegistering = state.matchedLocation == '/register';
-      
-      // Si el usuario está autenticado 
+
+      // Si el usuario está autenticado
       if (authState is AuthLoginSuccess) {
         if (isLoggingIn || isRegistering) {
           return '/vault';
         }
-      } 
+      }
       // Si el usuario NO está autenticado
       else if (authState is AuthUnauthenticated || authState is AuthError) {
         if (!isLoggingIn && !isRegistering) {
           return '/login';
         }
-      }
-      
+      } 
+
       return null;
     },
   );
 }
-
 
 class GoRouterRefreshStream extends ChangeNotifier {
   GoRouterRefreshStream(Stream<dynamic> stream) {

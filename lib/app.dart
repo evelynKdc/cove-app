@@ -1,3 +1,4 @@
+import 'package:boveda_app/core/widgets/app_loading_screen.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'core/app/theme/theme_cubit.dart';
@@ -26,11 +27,7 @@ class App extends StatelessWidget {
             final authState = context.watch<AuthCubit>().state;
             
             if (authState is AuthInitial) {
-              return const Scaffold(
-                body: Center(
-                  child: CircularProgressIndicator(),
-                ),
-              );
+              return const AppLoadingScreen();
             }
             
             return child!;

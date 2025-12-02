@@ -32,7 +32,6 @@ class ApiClient {
     }
   }
 
-  // Método GET
   Future<Response> get(
     String path, {
     Map<String, dynamic>? queryParameters,
@@ -45,12 +44,10 @@ class ApiClient {
         options: options,
       );
     } on DioException {
-      // TODO: Manejar la excepción 
       rethrow;
     }
   }
 
-  // Método POST
   Future<Response> post(
     String path, {
     dynamic data,
@@ -65,9 +62,41 @@ class ApiClient {
         options: options,
       );
     } on DioException {
-      // TODO: Manejar la excepción
       rethrow;
     }
   }
 
+  Future<Response> put(
+    String path, {
+    dynamic data,
+    Map<String, dynamic>? queryParameters,
+    Options? options,
+  }) async {
+    try {
+      return await _dio.put(
+        path,
+        data: data,
+        queryParameters: queryParameters,
+        options: options,
+      );
+    } on DioException {
+      rethrow;
+    }
+  }
+
+  Future<Response> delete(
+    String path, {
+    Map<String, dynamic>? queryParameters,
+    Options? options,
+  }) async {
+    try {
+      return await _dio.delete(
+        path,
+        queryParameters: queryParameters,
+        options: options,
+      );
+    } on DioException {
+      rethrow;
+    }
+  }
 }

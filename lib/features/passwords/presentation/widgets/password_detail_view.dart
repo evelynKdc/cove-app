@@ -1,8 +1,12 @@
 import 'package:boveda_app/core/DI/locator.dart';
 import 'package:boveda_app/core/widgets/cove_button.dart';
 import 'package:boveda_app/features/passwords/domain/usecases/decrypt_password.dart';
+import 'package:boveda_app/features/passwords/presentation/cubit/vault_cubit.dart';
+import 'package:boveda_app/features/passwords/presentation/widgets/add_password_form.dart';
+import 'package:boveda_app/features/passwords/presentation/widgets/delete_confirmation_dialog.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter/services.dart'; 
+import 'package:flutter/services.dart';
+import 'package:flutter_bloc/flutter_bloc.dart'; 
 import '../../domain/entities/password_item.dart';
 
 class PasswordDetailView extends StatefulWidget {
@@ -166,15 +170,15 @@ class _PasswordDetailViewState extends State<PasswordDetailView> {
           label: 'Sitio web',
           value: widget.item.url,
           actions: [
-            IconButton(
-              icon: Icon(
-                Icons.open_in_new_outlined,
-                color: theme.colorScheme.onSurfaceVariant,
-              ),
-              onPressed: () {
-                // TODO: Implementar lógica de abrir URL
-              },
-            ),
+            // IconButton(
+            //   icon: Icon(
+            //     Icons.open_in_new_outlined,
+            //     color: theme.colorScheme.onSurfaceVariant,
+            //   ),
+            //   onPressed: () {
+              // TODO: Implementar lógica de abrir URL
+            //   },
+            // ),
           ],
         ),
       ],
@@ -271,30 +275,65 @@ class _PasswordDetailViewState extends State<PasswordDetailView> {
     );
   }
 
+Widget _buildActionButtons(BuildContext context) {
+    final vaultCubit = context.read<VaultCubit>();
 
-  Widget _buildActionButtons(BuildContext context) {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         CoveButton(
           text: 'Editar',
           onPressed: () {
-            // TODO: Implementar lógica de edición
+            Navigator.of(context).pop();
+            
+            showModalBottomSheet(
+              context: context,
+              isScrollControlled: true,
+              backgroundColor: Theme.of(context).colorScheme.surfaceContainerHighest,
+              shape: const RoundedRectangleBorder(
+                borderRadius: BorderRadius.vertical(top: Radius.circular(20)),
+              ),
+      
+              builder: (_) {
+                return BlocProvider.value(
+                  value: vaultCubit,
+                  child: AddPasswordForm(
+                    itemToEdit: widget.item,
+                    decryptedPassword: _decryptedPassword,
+                  ),
+                );
+              },
+    );
           },
         ),
         const SizedBox(height: 8),
         
-        // Botón Secundario "Eliminar"
         TextButton(
           child: Text(
             'Eliminar',
             style: TextStyle(color: Theme.of(context).colorScheme.error),
           ),
           onPressed: () {
-            // TODO: Implementar lógica de eliminación
+            _showDeleteConfirmation(context, vaultCubit);
           },
         ),
       ],
     );
   }
+
+  /// Helper: Muestra un diálogo de confirmación de borrado
+ void _showDeleteConfirmation(BuildContext pageContext, VaultCubit vaultCubit) {
+    showDialog(
+      context: pageContext,
+      barrierColor: Colors.black.withOpacity(0.5), 
+      builder: (dialogContext) {
+        return DeleteConfirmationDialog(
+          vaultCubit: vaultCubit,
+          item: widget.item,
+          pageContext: pageContext, 
+        );
+      },
+    );
+  }
 }
+

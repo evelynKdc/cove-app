@@ -13,4 +13,13 @@ abstract class PasswordsRepository {
   });
 
   Future<Either<Failure, String>> decryptPassword(PasswordItem item);
+  Future<Either<Failure, PasswordItem>> updatePasswordItem({
+    required String id,
+    String? name,
+    String? username,
+    String? url,
+    String? plainTextPassword, 
+  });
+
+  Future<Either<Failure, void>> deletePasswordItem(String id);
 }
